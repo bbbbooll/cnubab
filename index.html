@@ -3015,7 +3015,7 @@
         marker.on('click', () => {
           overviewLineLayer.clearLayers();
           L.polyline(
-            state.origin.lat, state.origin.lng], [lat, lng,
+            [[state.origin.lat, state.origin.lng], [lat, lng]],
             { color: '#111111', weight: 2.5, dashArray: '5, 6' }
           ).addTo(overviewLineLayer);
           const infoEl = document.getElementById('overviewDistanceInfo');
@@ -3071,7 +3071,7 @@
       L.marker([lat, lng], { icon: makePinIcon() }).bindTooltip(place.name || '식당').addTo(detailMapInstance);
 
       const line = L.polyline(
-        state.origin.lat, state.origin.lng], [lat, lng,
+        [[state.origin.lat, state.origin.lng], [lat, lng]],
         { color: '#111111', weight: 2, dashArray: '4, 5' }
       ).addTo(detailMapInstance);
 

@@ -1889,7 +1889,7 @@
         label: '식사목적',
         colKey: 'purpose',
         items: [
-          { text: '접대', value: '손님접대' },
+          { text: '대접', value: '손님대접' },
           { text: '회식', value: '회식' },
           { text: '식사', value: '식사' }
         ]
@@ -2622,7 +2622,7 @@
         const currentExisting = state.editingPlaceId
           ? state.places.find(p => p.place_id === state.editingPlaceId)
           : null;
-        renderChipSelector('f_purpose_chips', 'purpose', ['손님접대', '회식', '식사'], formSelected.purpose);
+        renderChipSelector('f_purpose_chips', 'purpose', ['손님대접', '회식', '식사'], formSelected.purpose);
         renderChipSelector('f_category_chips', 'category', ['한식', '중식', '일식', '양식'], formSelected.category);
         renderChipSelector('f_area_chips', 'area', ['후문', '정문', '상대', '농대', '전철우사거리', '복개도로'], formSelected.area);
         renderExtraCategoryInputs(currentExisting);
@@ -2779,7 +2779,7 @@
 
     function getAllFilterableColumns() {
       const base = [
-        { key: 'purpose', label: '식사목적', fallback: ['손님접대', '회식', '식사'] },
+        { key: 'purpose', label: '식사목적', fallback: ['손님대접', '회식', '식사'] },
         { key: 'category', label: '음식종류', fallback: ['한식', '중식', '일식', '양식'] },
         { key: 'area', label: '식당위치', fallback: ['후문', '정문', '상대', '농대', '전철우사거리', '복개도로'] }
       ];
@@ -3015,7 +3015,7 @@
         marker.on('click', () => {
           overviewLineLayer.clearLayers();
           L.polyline(
-            [[state.origin.lat, state.origin.lng], [lat, lng]],
+            state.origin.lat, state.origin.lng], [lat, lng,
             { color: '#111111', weight: 2.5, dashArray: '5, 6' }
           ).addTo(overviewLineLayer);
           const infoEl = document.getElementById('overviewDistanceInfo');
@@ -3071,7 +3071,7 @@
       L.marker([lat, lng], { icon: makePinIcon() }).bindTooltip(place.name || '식당').addTo(detailMapInstance);
 
       const line = L.polyline(
-        [[state.origin.lat, state.origin.lng], [lat, lng]],
+        state.origin.lat, state.origin.lng], [lat, lng,
         { color: '#111111', weight: 2, dashArray: '4, 5' }
       ).addTo(detailMapInstance);
 
@@ -3537,7 +3537,7 @@
       formSelected.category = new Set(splitSemi(src.category));
       formSelected.area = new Set(splitSemi(src.area));
 
-      renderChipSelector('f_purpose_chips', 'purpose', ['손님접대', '회식', '식사'], formSelected.purpose);
+      renderChipSelector('f_purpose_chips', 'purpose', ['손님대접', '회식', '식사'], formSelected.purpose);
       renderChipSelector('f_category_chips', 'category', ['한식', '중식', '일식', '양식'], formSelected.category);
       renderChipSelector('f_area_chips', 'area', ['후문', '정문', '상대', '농대', '전철우사거리', '복개도로'], formSelected.area);
 
@@ -3585,7 +3585,7 @@
       formSelected.area = new Set(existing ? splitSemi(existing.area) : []);
       formSelected.dynamicSelects = {};
 
-      renderChipSelector('f_purpose_chips', 'purpose', ['손님접대', '회식', '식사'], formSelected.purpose);
+      renderChipSelector('f_purpose_chips', 'purpose', ['손님대접', '회식', '식사'], formSelected.purpose);
       renderChipSelector('f_category_chips', 'category', ['한식', '중식', '일식', '양식'], formSelected.category);
       renderChipSelector('f_area_chips', 'area', ['후문', '정문', '상대', '농대', '전철우사거리', '복개도로'], formSelected.area);
 
